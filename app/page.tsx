@@ -147,24 +147,14 @@ export default function Home() {
     setCurrent((previous) => (previous + 1) % slides.length);
   };
 
-  const toggleSound = async () => {
+  const toggleSound = () => {
     const video = videoRef.current;
 
     if (!video) return;
 
     const nextMuted = !isMuted;
-
     video.muted = nextMuted;
     setIsMuted(nextMuted);
-
-    if (!nextMuted) {
-      try {
-        await video.play();
-      } catch {
-        setIsMuted(true);
-        video.muted = true;
-      }
-    }
   };
 
   // WORK ANIMATION VALUES
