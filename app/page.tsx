@@ -720,9 +720,12 @@ export default function Home() {
                   <p className="text-[8px] tracking-[0.4em] text-white/50">
                     EMAIL
                   </p>
-                  <p className="mt-2 text-sm tracking-[0.08em] text-white/70">
-                    HELLOAIMANZHAFLY@GMAIL.COM
-                  </p>
+                  <a
+                    href="mailto:helloaimanzhafly@gmail.com"
+                    className="mt-2 inline-block text-sm tracking-[0.08em] text-white/70 transition hover:text-white"
+                  >
+                    HELLOAIMANZHAFLY@GMAIL.COM ↗
+                  </a>
                 </div>
 
                 <div>
