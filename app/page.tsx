@@ -255,11 +255,7 @@ export default function Home() {
               playsInline
               preload="metadata"
               onEnded={nextSlide}
-              className={
-                slide.src.includes("01")
-                  ? "absolute left-1/2 top-1/2 h-[100vw] w-[100vh] max-h-none max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[-90deg] object-cover"
-                  : "h-full w-full object-cover"
-              }
+              className="h-full w-full object-cover"
             />
           )}
         </div>
