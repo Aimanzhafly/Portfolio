@@ -189,7 +189,18 @@ export default function Home() {
       : Math.min(1, (workProgress - 0.74) * 5);
 
   return (
-    <main className="scroll-smooth overflow-x-clip bg-black text-white">
+    <>
+      {/* Preload the next hero video’s metadata before its slide appears */}
+      <video
+        src="https://na4blngsdela8wuy.public.blob.vercel-storage.com/hero-video-02.mp4"
+        preload="metadata"
+        muted
+        playsInline
+        aria-hidden="true"
+        className="hidden"
+      />
+
+      <main className="scroll-smooth overflow-x-clip bg-black text-white">
 
       {/* FLOATING HEADER */}
       <header
@@ -786,6 +797,7 @@ export default function Home() {
           <span>PHOTOGRAPHER · VIDEOGRAPHER · FILM CREW</span>
         </div>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }
