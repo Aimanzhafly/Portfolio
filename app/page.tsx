@@ -11,8 +11,8 @@ const slides: Slide[] = [
   { type: "image", src: "/hero-01.jpg" },
   { type: "image", src: "/hero-03.jpg" },
   { type: "image", src: "/hero-02.jpg" },
-  { type: "video", src: "/hero-video-01.mp4" },
-  { type: "video", src: "/hero-video-02.mp4" },
+  { type: "video", src: "https://na4blngsdela8wuy.public.blob.vercel-storage.com/hero-video-01.mp4" },
+  { type: "video", src: "https://na4blngsdela8wuy.public.blob.vercel-storage.com/hero-video-02.mp4" },
 ];
 
 const categories = [
