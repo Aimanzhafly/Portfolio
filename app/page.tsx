@@ -721,10 +721,7 @@ export default function Home() {
                     EMAIL
                   </p>
                   <p className="mt-2 text-sm tracking-[0.08em] text-white/70">
-                    YOURNAME@GMAIL.COM
-                  </p>
-                  <p className="mt-2 text-[8px] tracking-[0.15em] text-white/30">
-                    EMAIL ADDRESS TO BE UPDATED
+                    HELLOAIMANZHAFLY@GMAIL.COM
                   </p>
                 </div>
 
