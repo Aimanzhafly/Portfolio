@@ -12,6 +12,18 @@ const MAX_BATCH = 5 * 1024 ** 3;
 const categories = [
   ["photography", "Photography"], ["videography", "Videography"], ["homepage", "Homepage"], ["thumbnails", "Thumbnails"]
 ];
+const uploadPresets = [
+  { id: "retro-havoc", project: "Retro Havoc 2026", category: "videography", group: "Videography", destination: "Automotive Films" },
+  { id: "motor-maniac-video", project: "Motor Maniac 2026", category: "videography", group: "Videography", destination: "Automotive Films" },
+  { id: "nurr-model", project: "Nurrmotors Model", category: "videography", group: "Videography", destination: "Social Content" },
+  { id: "nurr-merch", project: "Nurrmotors Merchandise Teaser IAM KL 2026", category: "videography", group: "Videography", destination: "Creative Campaigns" },
+  { id: "uwb-video", project: "UWB Promo Video", category: "videography", group: "Videography", destination: "Creative Campaigns" },
+  { id: "motor-maniac-photos", project: "Motor Maniac 2026", category: "photography", group: "Photography", destination: "Motor Maniac photo gallery" },
+  { id: "uwb-photos", project: "UWB", category: "photography", group: "Photography", destination: "UWB photo gallery" },
+  { id: "hero-video", project: "Homepage Videos", category: "homepage", group: "Website media", destination: "Homepage videos (01 and 02)" },
+  { id: "hero-images", project: "Homepage Photos", category: "homepage", group: "Website media", destination: "Homepage photos (01, 02 and 03)" },
+  { id: "about-portrait", project: "Aiman Zhafly Portrait", category: "photography", group: "Website media", destination: "About page portrait" },
+] as const;
 const formatSize = (bytes: number) => bytes >= 1024 ** 3 ? (bytes / 1024 ** 3).toFixed(2) + " GB" : Math.max(0.01, bytes / 1024 ** 2).toFixed(2) + " MB";
 async function api<T>(body: object): Promise<T> {
   const res = await fetch("/api/media", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -36,6 +48,7 @@ export default function MediaUploader({ ready, signedIn }: { ready: boolean; sig
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [project, setProject] = useState("");
+  const [preset, setPreset] = useState("");
   const [category, setCategory] = useState("photography");
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
@@ -48,6 +61,12 @@ export default function MediaUploader({ ready, signedIn }: { ready: boolean; sig
   const total = items.reduce((s, i) => s + i.file.size, 0);
   const completed = items.filter(i => i.receipt).length;
   const locked = completed > 0;
+  const selectedPreset = uploadPresets.find(item => item.id === preset);
+  function choosePreset(id: string) {
+    const item = uploadPresets.find(value => value.id === id);
+    setPreset(id); setProject(item?.project ?? ""); setCategory(item?.category ?? "photography");
+    setResult(null); setMessage("");
+  }
   const button = "rounded-xl bg-white px-5 py-3 font-semibold text-black transition hover:bg-neutral-200 disabled:opacity-35 disabled:cursor-not-allowed";
   const field = "w-full rounded-xl border border-neutral-700 bg-neutral-950 px-4 py-3 text-white outline-none focus:border-white disabled:opacity-50";
   function addFiles(files: FileList | File[]) {
@@ -120,10 +139,21 @@ export default function MediaUploader({ ready, signedIn }: { ready: boolean; sig
           {connection && <p role="status" className="mb-4 text-sm text-neutral-300">{connection}</p>}
           {result && <section role="status" className="mb-6 rounded-2xl border border-emerald-800 bg-emerald-950/30 p-5"><h2 className="text-lg font-semibold text-emerald-200">Upload complete</h2><p className="mt-2">{result.count} file{result.count !== 1 ? "s" : ""} saved for <strong>{result.project}</strong>.</p><p className="mt-3 text-sm text-neutral-300">Tell ChatGPT: “Add {result.project} to my {result.category} portfolio.” No copying individual file links.</p><p className="mt-1 text-xs text-neutral-400">Files are stored, not yet added to your website.</p></section>}
           <form onSubmit={upload} className="space-y-6 rounded-2xl border border-neutral-800 bg-neutral-900 p-5 sm:p-8">
-            <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block text-sm">Upload to
+              <select className={field + " mt-2"} value={preset} onChange={e => choosePreset(e.target.value)} disabled={busy || locked || items.length > 0}>
+                <option value="">New project</option>
+                {["Videography", "Photography", "Website media"].map(group => <optgroup label={group} key={group}>
+                  {uploadPresets.filter(item => item.group === group).map(item => <option value={item.id} key={item.id}>{item.project} — {item.destination}</option>)}
+                </optgroup>)}
+              </select>
+            </label>
+            {selectedPreset ? <div className="rounded-xl border border-neutral-700 bg-neutral-950 p-4">
+              <p className="text-sm font-medium">{selectedPreset.project}</p>
+              <p className="mt-1 text-xs text-neutral-400">{selectedPreset.group} / {selectedPreset.destination}</p>
+            </div> : <div className="grid gap-5 sm:grid-cols-2">
               <label className="block text-sm">Project name<input className={field + " mt-2"} placeholder="e.g. NURR Motors IAM 2026" maxLength={100} value={project} onChange={e => setProject(e.target.value)} required disabled={busy || locked}/></label>
               <label className="block text-sm">Category<select className={field + " mt-2"} value={category} onChange={e => setCategory(e.target.value)} disabled={busy || locked}>{categories.map(([id,label]) => <option value={id} key={id}>{label}</option>)}</select></label>
-            </div>
+            </div>}
             <input ref={fileInput} type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.mp4,.webm" multiple className="hidden" onChange={e => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
             <button type="button" disabled={busy || locked} onClick={() => fileInput.current?.click()} onDragOver={e => { e.preventDefault(); if (!busy && !locked) setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={drop} className={`flex w-full flex-col items-center rounded-2xl border-2 border-dashed p-10 text-center transition disabled:opacity-40 ${dragging ? "border-white bg-neutral-800" : "border-neutral-700 hover:border-neutral-400"}`}>
               <span aria-hidden="true" className="mb-3 text-3xl">↑</span><strong className="text-lg">Choose files or drag them here</strong><span className="mt-2 text-sm text-neutral-400">Photos & videos · Up to 2 GB per file</span>
