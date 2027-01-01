@@ -317,65 +317,9 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* CATEGORY INTRODUCTION */}
-
-      <section
-        id="selected"
-        className="scroll-mt-24 px-6 py-20 md:px-12 md:py-28"
-      >
-        <Reveal>
-          <div className="mb-12 flex items-center justify-between">
-            <p className="text-[10px] tracking-[0.35em] text-white/50">
-              01 / DISCIPLINES
-            </p>
-
-            <p className="text-[9px] tracking-[0.25em] text-white/40">
-              EXPLORE BY DISCIPLINE
-            </p>
-          </div>
-        </Reveal>
-
-        {/* CATEGORY NAVIGATION */}
-
-        <div className="grid border-y border-white/20 md:grid-cols-3">
-
-          {categories.map((category, index) => (
-            <Reveal key={category.id} delay={index * 140}>
-              <a
-                href={`#${category.id}`}
-                className="group block border-b border-white/20 py-8 transition-all duration-500 hover:bg-white hover:px-5 hover:text-black md:border-b-0 md:border-r md:px-5 md:last:border-r-0"
-              >
-                <p className="text-[9px] tracking-[0.3em] opacity-50">
-                  {category.number}
-                </p>
-
-                <h2 className="mt-5 text-2xl tracking-[-0.04em] md:text-3xl">
-                  {category.title}
-                </h2>
-
-                <p className="mt-3 text-[8px] tracking-[0.18em] opacity-50">
-                  {category.subtitle}
-                </p>
-
-                <div className="mt-7 flex items-center justify-between">
-                  <span className="text-[9px] tracking-[0.25em]">
-                    EXPLORE
-                  </span>
-
-                  <span className="text-lg transition-transform duration-500 group-hover:translate-x-2">
-                    ↗
-                  </span>
-                </div>
-              </a>
-            </Reveal>
-          ))}
-
-        </div>
-      </section>
-
       {/* CATEGORY PROJECT SECTIONS */}
 
-      <section className="space-y-28 pb-32 md:space-y-36">
+      <section id="selected" className="scroll-mt-24 space-y-28 pt-12 pb-32 md:space-y-36 md:pt-16">
 
         {categories.map((category) => (
           <div
