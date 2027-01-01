@@ -25,8 +25,9 @@ const projects: VideoProject[] = [
   {
     title: "RETRO HAVOC 2026.",
     category: "automotive-films",
-    video: "154On_m2Zv92-KETMGYX55uQw2HGih4cF",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/retro-havoc-2026/cf9fd7a0-548b-4605-9c2e-d35511055c02-overall-1.mp4",
     year: "2026",
+    source: "r2",
   },
   {
     title: "NURRMOTORS MODEL.",
@@ -37,8 +38,9 @@ const projects: VideoProject[] = [
   {
     title: "MOTOR MANIAC 2026.",
     category: "automotive-films",
-    video: "1OJ12Z61dginsA3kX1Q3AVMPk5VtIkaeT",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/motor-maniac-2026/cddd62d8-2065-4c17-8282-315eb62f6268-motormaniac-2026-v2.mp4",
     year: "2026",
+    source: "r2",
   },
   {
     title: "NURRMOTORS IAM KL 2026.",
