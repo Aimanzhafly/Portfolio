@@ -61,8 +61,26 @@ const projects: VideoProject[] = [
   {
     title: "UWB PROMO VIDEO.",
     category: "creative-campaigns",
-    video: "1rLt3J8oLg94Afmo4I3ypzcByeKQ1dRbx",
+    subtitle: "TEASER",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/uwb-promo-video/944acdff-618b-418d-a47a-9afbd16c8380-teaser.mp4",
     year: "2026",
+    source: "r2",
+  },
+  {
+    title: "UWB PROMO VIDEO.",
+    category: "creative-campaigns",
+    subtitle: "VIDEO 02",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/uwb-promo-video/bf16d8ca-48de-4309-b7f5-d988f64ad71a-video-2.mp4",
+    year: "2026",
+    source: "r2",
+  },
+  {
+    title: "UWB PROMO VIDEO.",
+    category: "creative-campaigns",
+    subtitle: "VIDEO 03",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/uwb-promo-video/aa959dbd-09ad-4a3c-aae6-ac4f7162508a-vid-3-1.mp4",
+    year: "2026",
+    source: "r2",
   },
 ];
 
