@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { uwbCover } from "@/lib/uwb-photos";
 import { useEffect, useState } from "react";
 
 const projects = [
@@ -21,7 +22,7 @@ const projects = [
     category: "STREETWEAR · LIFESTYLE · EDITORIAL",
     description:
       "A visual exploration of streetwear, identity and contemporary lifestyle.",
-    image: "/portfolio/photography/UWB/UWB High Res 0 8.jpg",
+    image: uwbCover,
     href: "/work/photography/uwb",
   },
 ];

@@ -11,6 +11,7 @@ type PhotographyProjectProps = {
   description: string;
   photos: string[];
   projectNumber: string;
+  coverPosition?: string;
 };
 
 export default function PhotographyProject({
@@ -20,6 +21,7 @@ export default function PhotographyProject({
   description,
   photos,
   projectNumber,
+  coverPosition = "center",
 }: PhotographyProjectProps) {
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
 
@@ -76,7 +78,8 @@ export default function PhotographyProject({
           <img
             src={photos[0]}
             alt={`${title} campaign cover`}
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: coverPosition }}
           />
         )}
 

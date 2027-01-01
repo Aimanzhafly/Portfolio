@@ -1,0 +1,30 @@
+// UWB photography — the first image is the project cover.
+export const uwbPhotos = [
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/a1c7cf33-c057-40a1-8f28-9a43103fe882-uwb-high-res-0-2.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/35460730-243e-4604-ae63-50f3a2cd4c6d-uwb-high-res-0-11.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/45fb32e4-bdb4-4265-8c37-da805fac1c71-uwb-high-res-0-14.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/7e379624-397f-46ba-a6eb-28da6648711c-uwb-high-res-0-26.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/9d27ad40-512c-40f9-95e0-b5fe9175c23b-uwb-high-res-0-31.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/8a09f159-5271-4dae-aa63-a68c27acb722-uwb-high-res-0-44.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/8e3f8331-913f-4d6e-b229-5081ed813d2f-uwb-high-res-0-74.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/cb8daf35-1cd4-475c-9293-8b0f1a77ace4-uwb-high-res-0-82.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/d4843f7f-950a-483c-a345-e09272c25419-uwb-high-res-0-103.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/df124b71-1470-4f97-9572-63dc49707bde-uwb-high-res-0-115.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/58899ca2-83ad-4635-b9a0-27edc9a91404-uwb-high-res-0-128.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/94ac6beb-65b1-4982-88c4-2d2112e4e599-uwb-high-res-0-139.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/85fb800a-7374-4590-b010-0099263fc320-uwb-high-res-0-155.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/c0694c65-c532-4021-992d-f5eb47427147-uwb-high-res-0-161.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/f86964f6-c3b4-4dc5-a545-6c25f1b55f68-uwb-high-res-0-173.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/225d9296-b2f2-42f2-a514-55244dda359b-uwb-high-res-0-199.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/1aa6cb05-a789-427a-b3ca-85064c3380ef-uwb-high-res-0-209.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/f8beebbf-8d90-4d85-8d44-0f51e3f90f63-uwb-high-res-0-253.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/ff277ea5-d875-40ba-be6b-324aecd60e1d-uwb-high-res-0-281.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/f6f10cd7-901f-460e-a0db-38fe97ead317-uwb-high-res-0-287.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/14ba9da0-b93c-4aed-b4a1-a628f382f459-uwb-high-res-0-309.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/9073c245-d9ae-45d7-9218-5c6152fd334c-uwb-high-res-0-310.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/2ee84e0e-5057-424a-9819-a730ec340677-uwb-high-res-0-336.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/53c9850d-27a8-4628-a6f0-6021f3f46990-uwb-high-res-0-343.jpg",
+  "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/photography/uwb/315b149e-697e-49dc-aee3-9909bc7bd366-uwb-high-res-0-355.jpg",
+];
+
+export const uwbCover = uwbPhotos[0];

@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { uwbCover } from "@/lib/uwb-photos";
 
 type Project = {
   title: string;
@@ -37,7 +38,7 @@ const categories: Category[] = [
       {
         title: "UWB.",
         type: "STREETWEAR · LIFESTYLE",
-        image: "/portfolio/photography/UWB/UWB High Res 0 8.jpg",
+        image: uwbCover,
         href: "/work/photography/uwb",
       },
     ],
@@ -70,7 +71,7 @@ const categories: Category[] = [
       {
         title: "SOCIAL CONTENT",
         type: "SOCIAL MEDIA · SHORT FORM",
-        image: "/portfolio/photography/UWB/UWB High Res 0 8.jpg",
+        image: uwbCover,
         href: "/work/videography/social-content",
       },
     ],
