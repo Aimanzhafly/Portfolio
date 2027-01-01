@@ -11,8 +11,8 @@ const slides: Slide[] = [
   { type: "image", src: "/hero-01.jpg" },
   { type: "image", src: "/hero-03.jpg" },
   { type: "image", src: "/hero-02.jpg" },
-  { type: "video", src: "https://na4blngsdela8wuy.public.blob.vercel-storage.com/hero-video-01.mp4" },
-  { type: "video", src: "https://na4blngsdela8wuy.public.blob.vercel-storage.com/hero-video-02.mp4" },
+  { type: "video", src: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/homepage/homepage-videos/7623d990-a02d-4bda-8ea9-f16fb5766e67-memory-1.mp4" },
+  { type: "video", src: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/homepage/homepage-videos/98f3ccca-b48b-491b-ac61-e753b355b815-sequence-01-2.mp4" },
 ];
 
 const categories = [
@@ -192,7 +192,7 @@ export default function Home() {
     <>
       {/* Preload the next hero video’s metadata before its slide appears */}
       <video
-        src="https://na4blngsdela8wuy.public.blob.vercel-storage.com/hero-video-02.mp4"
+        src="https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/homepage/homepage-videos/98f3ccca-b48b-491b-ac61-e753b355b815-sequence-01-2.mp4"
         preload="metadata"
         muted
         playsInline
