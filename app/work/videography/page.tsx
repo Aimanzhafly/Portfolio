@@ -4,7 +4,21 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const projects = [
+type VideoProject = {
+  title: string;
+  subtitle?: string;
+  video: string;
+  year: string;
+  source?: "r2";
+};
+
+const projects: VideoProject[] = [
+  {
+    title: "NURRMOTORS MODELS: IAM 2026.",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/nurrmotors-models-iam-2026/3bcc8a23-876c-40f9-af41-e03bfae14073-nurr-models.mp4",
+    year: "2026",
+    source: "r2",
+  },
   {
     title: "RETRO HAVOC 2026.",
     video: "154On_m2Zv92-KETMGYX55uQw2HGih4cF",
@@ -125,7 +139,7 @@ export default function VideographyPage() {
           </p>
 
           <p className="text-[9px] tracking-[0.3em] text-white/40">
-            05 PROJECTS
+            {String(projects.length).padStart(2, "0")} PROJECTS
           </p>
         </div>
 
@@ -136,14 +150,25 @@ export default function VideographyPage() {
               className="overflow-hidden bg-neutral-950"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-neutral-900">
-                <iframe
-                  src={`https://drive.google.com/file/d/${project.video}/preview`}
-                  title={project.title}
-                  className="absolute inset-0 h-full w-full border-0"
-                  allow="autoplay; fullscreen"
-                  allowFullScreen
-                  loading="lazy"
-                />
+                {project.source === "r2" ? (
+                  <video
+                    src={project.video}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={project.title}
+                    className="absolute inset-0 h-full w-full bg-black object-contain"
+                  />
+                ) : (
+                  <iframe
+                    src={`https://drive.google.com/file/d/${project.video}/preview`}
+                    title={project.title}
+                    className="absolute inset-0 h-full w-full border-0"
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                )}
               </div>
 
               <div className="flex items-end justify-between gap-4 border-t border-white/10 p-6 md:p-8">
