@@ -45,9 +45,18 @@ const projects: VideoProject[] = [
   {
     title: "NURRMOTORS IAM KL 2026.",
     category: "creative-campaigns",
-    subtitle: "MERCHANDISE TEASER",
-    video: "1Y5k_lXH4waMIXMgVbhRkkF7Ix1bRYcPX",
+    subtitle: "MERCHANDISE TEASER 01",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/nurrmotors-merchandise-teaser-iam-kl-2026/a45283b5-0a90-446b-9741-b7cbb9052d51-video-1-3.mp4",
     year: "2026",
+    source: "r2",
+  },
+  {
+    title: "NURRMOTORS IAM KL 2026.",
+    category: "creative-campaigns",
+    subtitle: "MERCHANDISE TEASER 02",
+    video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/nurrmotors-merchandise-teaser-iam-kl-2026/31a62067-4362-4b4c-bead-8e65166a4fa4-video-2-2.mp4",
+    year: "2026",
+    source: "r2",
   },
   {
     title: "UWB PROMO VIDEO.",
@@ -184,7 +193,7 @@ export default function VideographyGallery({ category }: { category?: VideoCateg
                     controls
                     playsInline
                     preload="metadata"
-                    aria-label={project.title}
+                    aria-label={[project.title, project.subtitle].filter(Boolean).join(" ")}
                     className="absolute inset-0 h-full w-full bg-black object-contain"
                   />
                 ) : (
