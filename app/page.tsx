@@ -2,15 +2,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { homepagePhotos } from "@/lib/homepage-photos";
 
 type Slide =
   | { type: "image"; src: string }
   | { type: "video"; src: string };
 
 const slides: Slide[] = [
-  { type: "image", src: "/hero-01.jpg" },
-  { type: "image", src: "/hero-03.jpg" },
-  { type: "image", src: "/hero-02.jpg" },
+  { type: "image", src: homepagePhotos.hero01 },
+  { type: "image", src: homepagePhotos.hero03 },
+  { type: "image", src: homepagePhotos.hero02 },
   { type: "video", src: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/homepage/homepage-videos/7623d990-a02d-4bda-8ea9-f16fb5766e67-memory-1.mp4" },
   { type: "video", src: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/homepage/homepage-videos/98f3ccca-b48b-491b-ac61-e753b355b815-sequence-01-2.mp4" },
 ];
@@ -20,21 +21,21 @@ const categories = [
     number: "01",
     title: "PHOTOGRAPHY",
     subtitle: "AUTOMOTIVE · LIFESTYLE · PORTRAIT",
-    image: "/hero-01.jpg",
+    image: homepagePhotos.hero01,
     href: "/work#photography",
   },
   {
     number: "02",
     title: "VIDEOGRAPHY",
     subtitle: "COMMERCIAL · AUTOMOTIVE · TRAVEL",
-    image: "/hero-02.jpg",
+    image: homepagePhotos.hero02,
     href: "/work#videography",
   },
   {
     number: "03",
     title: "FILMMAKING",
     subtitle: "SHORT FILM · DOCUMENTARY · BRAND FILM",
-    image: "/hero-03.jpg",
+    image: homepagePhotos.hero03,
     href: "/work#filmmaking",
   },
 ];
@@ -385,7 +386,7 @@ export default function Home() {
             }}
           >
             <img
-              src="/hero-01.jpg"
+              src={homepagePhotos.hero01}
               alt="Automotive photography"
               className="h-full w-full object-cover"
             />
@@ -560,7 +561,7 @@ export default function Home() {
             >
               <div className="aspect-[4/5] overflow-hidden">
                 <img
-                  src="/hero-03.jpg"
+                  src={homepagePhotos.hero03}
                   alt="Aiman Zhafly"
                   className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
                 />
@@ -768,7 +769,7 @@ export default function Home() {
             >
               <div className="relative aspect-[4/3] overflow-hidden md:aspect-[1.18/1]">
                 <img
-                  src="/hero-01.jpg"
+                  src={homepagePhotos.hero01}
                   alt="Automotive photography by Aiman Zhafly"
                   className="h-full w-full object-cover transition duration-1000 hover:scale-[1.03]"
                 />

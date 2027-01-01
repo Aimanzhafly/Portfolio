@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { homepagePhotos } from "@/lib/homepage-photos";
 
 function Reveal({
   children,
@@ -268,7 +269,7 @@ export default function ContactPage() {
               <div className="aspect-[4/3] overflow-hidden md:aspect-[1.18/1]">
 
                 <img
-                  src="/hero-01.jpg"
+                  src={homepagePhotos.hero01}
                   alt="Selected creative work by Aiman Zhafly"
                   className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
                 />

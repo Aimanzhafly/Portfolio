@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { homepagePhotos } from "@/lib/homepage-photos";
 import Link from "next/link";
 import { uwbCover } from "@/lib/uwb-photos";
 
@@ -53,19 +54,19 @@ const categories: Category[] = [
       {
         title: "AUTOMOTIVE FILMS",
         type: "AUTOMOTIVE · CINEMATOGRAPHY",
-        image: "/hero-02.jpg",
+        image: homepagePhotos.hero02,
         href: "/work/videography/automotive-films",
       },
       {
         title: "CREATIVE CAMPAIGNS",
         type: "FASHION · LIFESTYLE",
-        image: "/hero-01.jpg",
+        image: homepagePhotos.hero01,
         href: "/work/videography/creative-campaigns",
       },
       {
         title: "EVENT FILMS",
         type: "EVENT · HIGHLIGHTS",
-        image: "/hero-03.jpg",
+        image: homepagePhotos.hero03,
         href: "/work/videography/event-films",
       },
       {
@@ -85,17 +86,17 @@ const categories: Category[] = [
       {
         title: "CAMERA DEPARTMENT",
         type: "1ST AC · 2ND AC · CAMERA ASSISTANT",
-        image: "/hero-01.jpg",
+        image: homepagePhotos.hero01,
       },
       {
         title: "LIGHTING",
         type: "GAFFER · BEST BOY",
-        image: "/hero-02.jpg",
+        image: homepagePhotos.hero02,
       },
       {
         title: "GRIP",
         type: "KEY GRIP · GRIP CREW",
-        image: "/hero-03.jpg",
+        image: homepagePhotos.hero03,
       },
     ],
   },
@@ -254,7 +255,7 @@ export default function WorkPage() {
       <section className="relative flex min-h-[90vh] items-end overflow-hidden px-6 pb-14 pt-32 md:px-12 md:pb-20">
 
         <img
-          src="/hero-01.jpg"
+          src={homepagePhotos.hero01}
           alt="Featured creative project"
           onLoad={() => setHeroImageReady(true)}
           className="absolute inset-0 h-full w-full object-cover"
