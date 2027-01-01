@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
 import { aimanPortrait } from "@/lib/aiman-portrait";
 
 function Reveal({
@@ -228,9 +229,10 @@ export default function AboutPage() {
 
               <div className="aspect-[4/5] overflow-hidden">
                 <img
-                  src={aimanPortrait}
+                  src={coverImage("about-portrait", aimanPortrait)}
+                  style={{ objectPosition: coverPosition("about-portrait", "80% center") }}
                   alt="Aiman Zhafly visual portfolio"
-                  className="h-full w-full object-cover object-[80%_center] transition-transform duration-[1600ms] ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
                 />
               </div>
 

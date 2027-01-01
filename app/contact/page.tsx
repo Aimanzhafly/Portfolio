@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
 import { homepagePhotos } from "@/lib/homepage-photos";
 
 function Reveal({
@@ -269,7 +270,8 @@ export default function ContactPage() {
               <div className="aspect-[4/3] overflow-hidden md:aspect-[1.18/1]">
 
                 <img
-                  src={homepagePhotos.hero01}
+                  src={coverImage("contact-image", homepagePhotos.hero01)}
+                  style={{ objectPosition: coverPosition("contact-image") }}
                   alt="Selected creative work by Aiman Zhafly"
                   className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
                 />

@@ -1,6 +1,7 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { S3Client, PutObjectCommand, HeadObjectCommand, GetObjectCommand, ListObjectsV2Command } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { coverSlots } from "./cover-slots";
 
 export class MediaInputError extends Error {}
 
@@ -92,6 +93,7 @@ export function manifestUrl(category: unknown, project: unknown) {
 export async function finishProject(category: unknown, name: unknown, receipts: Receipt[]) {
   const project = projectInfo(category, name);
   if (!Array.isArray(receipts) || receipts.length < 1 || receipts.length > 50) throw new MediaInputError("Upload between 1 and 50 files.");
+  if (project.category === "thumbnails" && coverSlots.some(slot => slugify(slot.project) === project.slug) && receipts.length !== 1) throw new MediaInputError("Upload one image at a time for this cover position.");
   if (receipts.some(r => !r || typeof r.key !== "string" || !r.key.startsWith(project.prefix)
     || !/^[-a-z0-9.]+$/.test(r.key.slice(project.prefix.length)) || typeof r.name !== "string"
     || !Object.values(TYPES).includes(r.type) || !Number.isSafeInteger(r.size) || r.size < 1 || r.size > MAX_FILE

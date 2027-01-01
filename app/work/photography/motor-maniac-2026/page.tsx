@@ -1,5 +1,6 @@
 
 import PhotographyProject from "@/components/photography/PhotographyProject";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
 
 const photos = [
   "/portfolio/photography/motor-maniac-2026/Motor Maniac 26 0 6.jpg",
@@ -27,6 +28,8 @@ export default function MotorManiacPage() {
       year="2026"
       description="A collection of selected moments, automotive culture and visual stories from Motor Maniac 2026."
       photos={photos}
+      cover={coverImage("photography-motor-maniac-hero")}
+      coverPosition={coverPosition("photography-motor-maniac-hero", "center")}
       projectNumber="001"
     />
   );

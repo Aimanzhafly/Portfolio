@@ -1,5 +1,6 @@
 
 import PhotographyProject from "@/components/photography/PhotographyProject";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
 
 import { uwbPhotos } from "@/lib/uwb-photos";
 
@@ -11,7 +12,8 @@ export default function UWBPage() {
       year="2026"
       description="A visual exploration of streetwear, identity and contemporary lifestyle through photography."
       photos={uwbPhotos}
-      coverPosition="center 20%"
+      cover={coverImage("photography-uwb-hero")}
+      coverPosition={coverPosition("photography-uwb-hero", "center 20%")}
       projectNumber="002"
     />
   );

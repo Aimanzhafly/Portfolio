@@ -2,6 +2,8 @@
 "use client";
 
 import Link from "next/link";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
+import type { CoverSlotId } from "@/lib/cover-slots";
 import { useEffect, useState } from "react";
 import { videoCategories, type VideoCategory } from "@/lib/portfolio-categories";
 
@@ -12,12 +14,14 @@ type VideoProject = {
   year: string;
   category: VideoCategory;
   source?: "r2";
+  coverId: CoverSlotId;
 };
 
 const projects: VideoProject[] = [
   {
     title: "NURRMOTORS MODELS: IAM 2026.",
     category: "event-films",
+    coverId: "video-nurr-models-iam-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/nurrmotors-models-iam-2026/3bcc8a23-876c-40f9-af41-e03bfae14073-nurr-models.mp4",
     year: "2026",
     source: "r2",
@@ -25,6 +29,7 @@ const projects: VideoProject[] = [
   {
     title: "RETRO HAVOC 2026.",
     category: "automotive-films",
+    coverId: "video-retro-havoc-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/retro-havoc-2026/cf9fd7a0-548b-4605-9c2e-d35511055c02-overall-1.mp4",
     year: "2026",
     source: "r2",
@@ -32,12 +37,14 @@ const projects: VideoProject[] = [
   {
     title: "NURRMOTORS MODEL.",
     category: "social-content",
+    coverId: "video-nurr-model-poster",
     video: "1AVw_jMoKlRn0C6QukOBeNljydDPbIktN",
     year: "2026",
   },
   {
     title: "MOTOR MANIAC 2026.",
     category: "automotive-films",
+    coverId: "video-motor-maniac-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/motor-maniac-2026/cddd62d8-2065-4c17-8282-315eb62f6268-motormaniac-2026-v2.mp4",
     year: "2026",
     source: "r2",
@@ -46,6 +53,7 @@ const projects: VideoProject[] = [
     title: "NURRMOTORS IAM KL 2026.",
     category: "creative-campaigns",
     subtitle: "MERCHANDISE TEASER 01",
+    coverId: "video-nurr-merch-01-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/nurrmotors-merchandise-teaser-iam-kl-2026/a45283b5-0a90-446b-9741-b7cbb9052d51-video-1-3.mp4",
     year: "2026",
     source: "r2",
@@ -54,6 +62,7 @@ const projects: VideoProject[] = [
     title: "NURRMOTORS IAM KL 2026.",
     category: "creative-campaigns",
     subtitle: "MERCHANDISE TEASER 02",
+    coverId: "video-nurr-merch-02-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/nurrmotors-merchandise-teaser-iam-kl-2026/31a62067-4362-4b4c-bead-8e65166a4fa4-video-2-2.mp4",
     year: "2026",
     source: "r2",
@@ -62,6 +71,7 @@ const projects: VideoProject[] = [
     title: "UWB PROMO VIDEO.",
     category: "creative-campaigns",
     subtitle: "TEASER",
+    coverId: "video-uwb-teaser-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/uwb-promo-video/944acdff-618b-418d-a47a-9afbd16c8380-teaser.mp4",
     year: "2026",
     source: "r2",
@@ -70,6 +80,7 @@ const projects: VideoProject[] = [
     title: "UWB PROMO VIDEO.",
     category: "creative-campaigns",
     subtitle: "VIDEO 02",
+    coverId: "video-uwb-video-02-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/uwb-promo-video/bf16d8ca-48de-4309-b7f5-d988f64ad71a-video-2.mp4",
     year: "2026",
     source: "r2",
@@ -78,6 +89,7 @@ const projects: VideoProject[] = [
     title: "UWB PROMO VIDEO.",
     category: "creative-campaigns",
     subtitle: "VIDEO 03",
+    coverId: "video-uwb-video-03-poster",
     video: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/videography/uwb-promo-video/aa959dbd-09ad-4a3c-aae6-ac4f7162508a-vid-3-1.mp4",
     year: "2026",
     source: "r2",
@@ -88,6 +100,7 @@ export default function VideographyGallery({ category }: { category?: VideoCateg
   const active = videoCategories.find(item => item.id === category);
   const visibleProjects = category ? projects.filter(project => project.category === category) : projects;
   const [showNav, setShowNav] = useState(true);
+  const [openedDriveVideos, setOpenedDriveVideos] = useState<string[]>([]);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -199,7 +212,9 @@ export default function VideographyGallery({ category }: { category?: VideoCateg
 
         {visibleProjects.length === 0 && <p className="py-14 text-sm text-white/50">New films coming soon.</p>}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project) => {
+            const poster = coverImage(project.coverId);
+            return (
             <article
               key={project.video}
               className="overflow-hidden bg-neutral-950"
@@ -208,12 +223,18 @@ export default function VideographyGallery({ category }: { category?: VideoCateg
                 {project.source === "r2" ? (
                   <video
                     src={project.video}
+                    poster={poster}
                     controls
                     playsInline
                     preload="metadata"
                     aria-label={[project.title, project.subtitle].filter(Boolean).join(" ")}
                     className="absolute inset-0 h-full w-full bg-black object-contain"
                   />
+                ) : poster && !openedDriveVideos.includes(project.video) ? (
+                  <button type="button" className="group relative h-full w-full bg-black" aria-label={`Play ${project.title}`} onClick={() => setOpenedDriveVideos(old => [...old, project.video])}>
+                    <img src={poster} alt="" style={{ objectPosition: coverPosition(project.coverId) }} className="h-full w-full object-cover" />
+                    <span className="absolute inset-0 grid place-items-center bg-black/15 transition group-hover:bg-black/30"><span className="rounded-full border border-white/70 bg-black/60 px-5 py-3 text-xs tracking-widest text-white">▶ PLAY</span></span>
+                  </button>
                 ) : (
                   <iframe
                     src={`https://drive.google.com/file/d/${project.video}/preview`}
@@ -244,7 +265,8 @@ export default function VideographyGallery({ category }: { category?: VideoCateg
                 </span>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 

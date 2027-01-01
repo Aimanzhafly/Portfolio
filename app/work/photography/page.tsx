@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
 import { uwbCover } from "@/lib/uwb-photos";
 import { useEffect, useState } from "react";
 
@@ -12,8 +13,8 @@ const projects = [
     category: "AUTOMOTIVE · EVENT PHOTOGRAPHY",
     description:
       "Automotive culture, machines and moments captured through photography.",
-    image:
-      "/portfolio/photography/motor-maniac-2026/Motor Maniac 26 0 6.jpg",
+    image: coverImage("photography-motor-maniac-card", "/portfolio/photography/motor-maniac-2026/Motor Maniac 26 0 6.jpg"),
+    position: coverPosition("photography-motor-maniac-card"),
     href: "/work/photography/motor-maniac-2026",
   },
   {
@@ -22,7 +23,8 @@ const projects = [
     category: "STREETWEAR · LIFESTYLE · EDITORIAL",
     description:
       "A visual exploration of streetwear, identity and contemporary lifestyle.",
-    image: uwbCover,
+    image: coverImage("photography-uwb-card", uwbCover),
+    position: coverPosition("photography-uwb-card"),
     href: "/work/photography/uwb",
   },
 ];
@@ -140,6 +142,7 @@ export default function PhotographyPage() {
 
                 <img
                   src={project.image}
+                  style={{ objectPosition: project.position }}
                   alt={project.title}
                   className="h-full w-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-105"
                 />

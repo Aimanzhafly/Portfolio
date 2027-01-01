@@ -2,17 +2,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
 import { homepagePhotos } from "@/lib/homepage-photos";
 import { aimanPortrait } from "@/lib/aiman-portrait";
 
 type Slide =
-  | { type: "image"; src: string }
+  | { type: "image"; src: string; position: string }
   | { type: "video"; src: string };
 
 const slides: Slide[] = [
-  { type: "image", src: homepagePhotos.hero01 },
-  { type: "image", src: homepagePhotos.hero03 },
-  { type: "image", src: homepagePhotos.hero02 },
+  { type: "image", src: coverImage("home-hero-01", homepagePhotos.hero01), position: coverPosition("home-hero-01") },
+  { type: "image", src: coverImage("home-hero-03", homepagePhotos.hero03), position: coverPosition("home-hero-03") },
+  { type: "image", src: coverImage("home-hero-02", homepagePhotos.hero02), position: coverPosition("home-hero-02") },
   { type: "video", src: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/homepage/homepage-videos/7623d990-a02d-4bda-8ea9-f16fb5766e67-memory-1.mp4" },
   { type: "video", src: "https://pub-0d5576be48ab4ebb8a1267e6d7acc336.r2.dev/homepage/homepage-videos/98f3ccca-b48b-491b-ac61-e753b355b815-sequence-01-2.mp4" },
 ];
@@ -22,22 +23,25 @@ const categories = [
     number: "01",
     title: "PHOTOGRAPHY",
     subtitle: "AUTOMOTIVE · LIFESTYLE · PORTRAIT",
-    image: homepagePhotos.hero01,
+    image: coverImage("home-photography-card", homepagePhotos.hero01),
+    position: coverPosition("home-photography-card"),
     href: "/work#photography",
   },
   {
     number: "02",
     title: "VIDEOGRAPHY",
     subtitle: "COMMERCIAL · AUTOMOTIVE · TRAVEL",
-    image: homepagePhotos.hero02,
+    image: coverImage("home-videography-card", homepagePhotos.hero02),
+    position: coverPosition("home-videography-card"),
     href: "/work#videography",
   },
   {
     number: "03",
-    title: "FILMMAKING",
-    subtitle: "SHORT FILM · DOCUMENTARY · BRAND FILM",
-    image: homepagePhotos.hero03,
-    href: "/work#filmmaking",
+    title: "FILM CREW",
+    subtitle: "CAMERA DEPARTMENT · LIGHTING · GRIP",
+    image: coverImage("home-film-crew-card", homepagePhotos.hero03),
+    position: coverPosition("home-film-crew-card"),
+    href: "/work#film-crew",
   },
 ];
 
@@ -246,6 +250,7 @@ export default function Home() {
               key={slide.src}
               src={slide.src}
               alt="Aiman Zhafly selected visual work"
+              style={{ objectPosition: slide.position }}
               className="h-full w-full object-cover"
             />
           ) : (
@@ -387,7 +392,8 @@ export default function Home() {
             }}
           >
             <img
-              src={homepagePhotos.hero01}
+              src={coverImage("home-work-transition", homepagePhotos.hero01)}
+              style={{ objectPosition: coverPosition("home-work-transition") }}
               alt="Automotive photography"
               className="h-full w-full object-cover"
             />
@@ -449,6 +455,7 @@ export default function Home() {
                     <div className="relative aspect-[4/5] overflow-hidden md:aspect-[4/5]">
                       <img
                         src={category.image}
+                        style={{ objectPosition: category.position }}
                         alt={category.title}
                         className="h-full w-full object-cover transition duration-1000 ease-out group-hover:scale-105"
                       />
@@ -562,9 +569,10 @@ export default function Home() {
             >
               <div className="aspect-[4/5] overflow-hidden">
                 <img
-                  src={aimanPortrait}
+                  src={coverImage("home-about-portrait", aimanPortrait)}
+                  style={{ objectPosition: coverPosition("home-about-portrait", "80% center") }}
                   alt="Aiman Zhafly"
-                  className="h-full w-full object-cover object-[80%_center] transition duration-700 hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
                 />
               </div>
             </div>
@@ -770,7 +778,8 @@ export default function Home() {
             >
               <div className="relative aspect-[4/3] overflow-hidden md:aspect-[1.18/1]">
                 <img
-                  src={homepagePhotos.hero01}
+                  src={coverImage("home-contact-image", homepagePhotos.hero01)}
+                  style={{ objectPosition: coverPosition("home-contact-image") }}
                   alt="Automotive photography by Aiman Zhafly"
                   className="h-full w-full object-cover transition duration-1000 hover:scale-[1.03]"
                 />

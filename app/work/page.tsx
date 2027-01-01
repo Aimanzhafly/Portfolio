@@ -2,6 +2,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { coverImage, coverPosition } from "@/lib/portfolio-covers";
+import type { CoverSlotId } from "@/lib/cover-slots";
 import { homepagePhotos } from "@/lib/homepage-photos";
 import Link from "next/link";
 import { uwbCover } from "@/lib/uwb-photos";
@@ -10,6 +12,7 @@ type Project = {
   title: string;
   type: string;
   image: string;
+  coverId: CoverSlotId;
   href?: string;
 };
 
@@ -33,13 +36,15 @@ const categories: Category[] = [
       {
         title: "MOTOR MANIAC 2026",
         type: "AUTOMOTIVE",
-        image: "/portfolio/photography/motor-maniac-2026/Motor Maniac 26 0 6.jpg",
+        coverId: "work-motor-maniac-card",
+        image: coverImage("work-motor-maniac-card", "/portfolio/photography/motor-maniac-2026/Motor Maniac 26 0 6.jpg"),
         href: "/work/photography/motor-maniac-2026",
       },
       {
         title: "UWB.",
         type: "STREETWEAR · LIFESTYLE",
-        image: uwbCover,
+        coverId: "work-uwb-card",
+        image: coverImage("work-uwb-card", uwbCover),
         href: "/work/photography/uwb",
       },
     ],
@@ -54,25 +59,29 @@ const categories: Category[] = [
       {
         title: "AUTOMOTIVE FILMS",
         type: "AUTOMOTIVE · CINEMATOGRAPHY",
-        image: homepagePhotos.hero02,
+        coverId: "work-automotive-films-card",
+        image: coverImage("work-automotive-films-card", homepagePhotos.hero02),
         href: "/work/videography/automotive-films",
       },
       {
         title: "CREATIVE CAMPAIGNS",
         type: "FASHION · LIFESTYLE",
-        image: homepagePhotos.hero01,
+        coverId: "work-creative-campaigns-card",
+        image: coverImage("work-creative-campaigns-card", homepagePhotos.hero01),
         href: "/work/videography/creative-campaigns",
       },
       {
         title: "EVENT FILMS",
         type: "EVENT · HIGHLIGHTS",
-        image: homepagePhotos.hero03,
+        coverId: "work-event-films-card",
+        image: coverImage("work-event-films-card", homepagePhotos.hero03),
         href: "/work/videography/event-films",
       },
       {
         title: "SOCIAL CONTENT",
         type: "SOCIAL MEDIA · SHORT FORM",
-        image: uwbCover,
+        coverId: "work-social-content-card",
+        image: coverImage("work-social-content-card", uwbCover),
         href: "/work/videography/social-content",
       },
     ],
@@ -86,17 +95,20 @@ const categories: Category[] = [
       {
         title: "CAMERA DEPARTMENT",
         type: "1ST AC · 2ND AC · CAMERA ASSISTANT",
-        image: homepagePhotos.hero01,
+        coverId: "work-camera-department-card",
+        image: coverImage("work-camera-department-card", homepagePhotos.hero01),
       },
       {
         title: "LIGHTING",
         type: "GAFFER · BEST BOY",
-        image: homepagePhotos.hero02,
+        coverId: "work-lighting-card",
+        image: coverImage("work-lighting-card", homepagePhotos.hero02),
       },
       {
         title: "GRIP",
         type: "KEY GRIP · GRIP CREW",
-        image: homepagePhotos.hero03,
+        coverId: "work-grip-card",
+        image: coverImage("work-grip-card", homepagePhotos.hero03),
       },
     ],
   },
@@ -255,12 +267,13 @@ export default function WorkPage() {
       <section className="relative flex min-h-[90vh] items-end overflow-hidden px-6 pb-14 pt-32 md:px-12 md:pb-20">
 
         <img
-          src={homepagePhotos.hero01}
+          src={coverImage("work-hero", homepagePhotos.hero01)}
           alt="Featured creative project"
           onLoad={() => setHeroImageReady(true)}
           className="absolute inset-0 h-full w-full object-cover"
           style={{
             opacity: heroImageReady ? 1 : 0,
+            objectPosition: coverPosition("work-hero"),
             transform:
               heroImageReady && pageReady ? "scale(1)" : "scale(1.12)",
             transition:
@@ -376,6 +389,7 @@ export default function WorkPage() {
                         <div className="aspect-[4/3] overflow-hidden bg-neutral-900">
                           <img
                             src={project.image}
+                            style={{ objectPosition: coverPosition(project.coverId) }}
                             alt={`${category.title} ${project.title}`}
                             className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                           />
@@ -404,6 +418,7 @@ export default function WorkPage() {
                         <div className="aspect-[4/3] overflow-hidden bg-neutral-900">
                           <img
                             src={project.image}
+                            style={{ objectPosition: coverPosition(project.coverId) }}
                             alt={project.title}
                             className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                           />
