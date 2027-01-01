@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { aimanPortrait } from "@/lib/aiman-portrait";
 
 function Reveal({
   children,
@@ -227,7 +228,7 @@ export default function AboutPage() {
 
               <div className="aspect-[4/5] overflow-hidden">
                 <img
-                  src="/about/aiman-portrait.jpg"
+                  src={aimanPortrait}
                   alt="Aiman Zhafly visual portfolio"
                   className="h-full w-full object-cover object-[80%_center] transition-transform duration-[1600ms] ease-out group-hover:scale-105"
                 />

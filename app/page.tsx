@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { homepagePhotos } from "@/lib/homepage-photos";
+import { aimanPortrait } from "@/lib/aiman-portrait";
 
 type Slide =
   | { type: "image"; src: string }
@@ -561,9 +562,9 @@ export default function Home() {
             >
               <div className="aspect-[4/5] overflow-hidden">
                 <img
-                  src={homepagePhotos.hero03}
+                  src={aimanPortrait}
                   alt="Aiman Zhafly"
-                  className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-[80%_center] transition duration-700 hover:scale-[1.03]"
                 />
               </div>
             </div>
